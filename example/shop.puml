@@ -1,0 +1,57 @@
+@startuml
+left to right direction
+class "shop" as realm << (R,orchid) Realm >> {
+}
+class "staff" as role_1 << (r,Chartreuse) Role >> {
+{static} composite: true
+}
+realm *-- role_1
+class "orders" as client_1 << (C,DarkSlateBlue) Client >> {
+{static} publicClient: true
+}
+realm *-- client_1
+package "service-account" #Lavender {
+class "hr.app" as client_2 << (C,DarkSlateBlue) Client >> {
+{static} serviceAccountsEnabled: true
+}
+}
+realm *-- client_2
+package "service-account" #Lavender {
+class "batch" as client_3 << (C,DarkSlateBlue) Client >> {
+{static} serviceAccountsEnabled: true
+__ roles __
+orders.refund
+}
+}
+realm *-- client_3
+class "admin" as role_2 << (r,GreenYellow) Role >> {
+}
+client_1 *-- role_2
+class "read" as role_3 << (r,GreenYellow) Role >> {
+}
+client_1 *-- role_3
+class "refund" as role_4 << (r,GreenYellow) Role >> {
+}
+client_1 *-- role_4
+class "admin" as role_5 << (r,GreenYellow) Role >> {
+}
+client_2 *-- role_5
+class "Support" as group_1 << (G,Orange) Group >> {
+}
+class "Lead" as group_2 << (G,Orange) Group >> {
+}
+group_1 <|-- group_2
+role_1 ..> role_3 : includes
+role_1 ..> role_5 : includes
+group_1 ..> role_1
+group_2 ..> role_2
+legend right
+|<color:#black>**Legend**</color> |
+|<color:#orchid>Realm </color>|
+|<color:#Chartreuse>Realm roles </color>|
+|<color:#DarkSlateBlue>Client</color>|
+|<color:#GreenYellow>Client roles </color>|
+|<color:#Orange>Group </color>|
+|<color:#LightBlue>Client template </color>|
+endlegend
+@enduml

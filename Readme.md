@@ -4,7 +4,7 @@
 The main goal of this project is to generate quick representation of realm configuration based on plantuml.
 This service would make easier understanding and conception of authentication process with Keycloak.
 
-![](./example/master.png)
+![](./example/shop.png)
 
 
 ## Table of Contents
