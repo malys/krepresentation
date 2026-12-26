@@ -27,8 +27,9 @@ This service would make easier understanding and conception of authentication pr
 
 ## Prerequisites
 
-* Node >=12
-* [Keycloak](https://www.keycloak.org)
+* Node >=18
+* [Keycloak](https://www.keycloak.org), recent or old: the `/auth` prefix of the versions before 17 is detected
+* To export images: Java and [Graphviz](https://graphviz.org)
 * Plantuml viewer ([vscode](https://marketplace.visualstudio.com/items?itemName=jebbs.plantuml))
 
 ## Installing
@@ -46,10 +47,17 @@ npx @malysus/krepresentation -h
 ```
 example:
 ```
-docker run --rm -d  -p 8180:8080 -e KEYCLOAK_USER=keycloak -e KEYCLOAK_PASSWORD=keycloak jboss/keycloak
-krepresentation -u keycloak -p keycloak -s http://localhost:8180 -r master -o example/master.puml -o example/master.png -f "(test|test1)"
-code master.puml
+docker run --rm -d -p 8180:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=keycloak -e KC_BOOTSTRAP_ADMIN_PASSWORD=keycloak quay.io/keycloak/keycloak start-dev
+read -rs KEYCLOAK_PASSWORD && export KEYCLOAK_PASSWORD
+krepresentation -u keycloak -s http://localhost:8180 -r master -o example/master.puml -o example/master.png -f "(test|test1)"
+code example/master.puml
 ```
+
+The password can also be given with `-p`, but it then stays in the history of your shell.
+
+The diagram shows the clients, the roles, the roles contained in composite roles, and the groups with the roles they give.
+
+If you wrote your own templates (`-t`): use `uid` to name clients and roles, as the default templates do. Two clients can have a role with the same name.
 
 ## Versioning
 

@@ -1,0 +1,7 @@
+{% for group in groupList %}
+class "{{group.name}}" as {{group.uid}} << (G,Orange) Group >> {
+}
+{% if group.parent %}
+{{group.parent}} <|-- {{group.uid}}
+{% endif %}
+{% endfor %}

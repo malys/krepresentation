@@ -6,12 +6,8 @@
 {% if isCreated == false %}
     class "{{client.clientTemplate}}" << (T,LightBlue) Template >> { 
     }
-    "{{realm}}" *-- "{{client.clientTemplate}}"
+    realm *-- "{{client.clientTemplate}}"
     {% set templates = (templates.push(client.clientTemplate), templates) %}
 {% endif %}  
 
-{% if client.serviceAccountsEnabled %}
-    "{{client.clientTemplate}}" <|-- "service-account.{{client.clientId}}"
-{% else %} 
-    "{{client.clientTemplate}}" <|-- "{{client.clientId}}"
-{% endif %}  
+"{{client.clientTemplate}}" <|-- {{client.uid}}  

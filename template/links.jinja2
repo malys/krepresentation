@@ -1,0 +1,4 @@
+{% for link in links %}
+{{link.from}} ..> {{link.to}}{% if link.label %} : {{link.label}}{% endif %}
+
+{% endfor %}

@@ -17,7 +17,7 @@ let renderUnit = (output, puml) => {
         }
         else if (path.extname(output) === '.puml') fs.writeFileSync(output, puml)
         else {
-            let gen = plantuml.generate(puml)
+            let gen = plantuml.generate(puml, { format: path.extname(output) === '.svg' ? 'svg' : 'png', charset: 'UTF-8' })
             gen.out.pipe(fs.createWriteStream(output))
         }
     }

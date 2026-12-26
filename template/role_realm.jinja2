@@ -1,10 +1,10 @@
 {% for role in roles.realm %}
 {% if 'offline_access' != role.name and 'uma_authorization'!= role.name and 'realm-management' != role.name %}
-class "{{role.name}}" << (r,Chartreuse) Role >> {
+class "{{role.name}}" as {{role.uid}} << (r,Chartreuse) Role >> {
     {% if role.scopeParamRequired %}{static} scopeParamRequired: {{role.scopeParamRequired}}{% endif %}
     {% if role.composite %}{static} composite: {{role.composite}}{% endif %}
 }
-"{{realm}}" *-- "{{role.name}}"
+realm *-- {{role.uid}}
 {% if role.description and note %}
 note bottom: {{role.description}}
 {% endif %}

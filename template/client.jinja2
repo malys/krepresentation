@@ -4,8 +4,8 @@
 {% for client in clients %}
     {% if 'security-admin-console' != client.clientId and 'admin-cli' != client.clientId and  'broker' != client.clientId and 'account' != client.clientId and 'realm-management' != client.clientId %}
 
-        {% if client.serviceAccountsEnabled %}namespace service-account #Lavender { {% endif %} 
-            class "{{client.clientId}}" << (C,DarkSlateBlue) Client >> {
+        {% if client.serviceAccountsEnabled %}package "service-account" #Lavender { {% endif %} 
+            class "{{client.clientId}}" as {{client.uid}} << (C,DarkSlateBlue) Client >> {
                 {% if client.bearerOnly %} {static} bearerOnly: {{client.bearerOnly}}{% endif %}   
                 {% if client.standardFlowEnabled %} {static} standardFlowEnabled: {{client.standardFlowEnabled}}{% endif %}
                 {% if client.implicitFlowEnabled %} {static} implicitFlowEnabled: {{client.implicitFlowEnabled}}{% endif %}  
@@ -13,7 +13,6 @@
                 {% if client.serviceAccountsEnabled %} {static} serviceAccountsEnabled: {{client.serviceAccountsEnabled}}{% endif %}
                 {% if client.publicClient %} {static} publicClient: {{client.publicClient}}{% endif %}    
                 {% if client.fullScopeAllowed %} {static} fullScopeAllowed: {{client.fullScopeAllowed}}{% endif %}   
-                '''''''''''''''' {{ skipRoles }}
                 {% if skipRoles %}
                     {% include "client_scopes.jinja2" %}
                 {% else %}
@@ -29,11 +28,7 @@
             {% include "client_template.jinja2" %}
         {% endif %} 
 
-        {% if client.serviceAccountsEnabled %}
-            "{{realm}}" *-- "service-account.{{client.clientId}}"
-        {% else %} 
-            "{{realm}}" *-- "{{client.clientId}}"
-        {% endif %}  
+        realm *-- {{client.uid}}  
     {% endif %}
 {% endfor %}
 

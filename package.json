@@ -1,10 +1,10 @@
 {
   "name": "@malysus/krepresentation",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Generate quick representation of keycloak realm configuration based on plantuml",
   "main": "src/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test/"
   },
   "bin": {
     "krepresentation": "./bin/krepresentation.js"
@@ -16,8 +16,9 @@
     "debug": "^4.3.1",
     "node-plantuml-latest": "^2.1.0",
     "nunjucks": "^3.2.2",
-    "simple-oauth2": "^4.2.0",
-    "sync-request": "^6.1.0",
     "yargs": "^16.2.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

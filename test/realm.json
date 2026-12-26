@@ -1,0 +1,24 @@
+{
+  "realm": "shop",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      { "name": "staff", "composite": true, "composites": { "client": { "orders": ["read"], "hr.app": ["admin"] } } }
+    ],
+    "client": {
+      "orders": [{ "name": "admin" }, { "name": "read" }, { "name": "refund" }],
+      "hr.app": [{ "name": "admin" }]
+    }
+  },
+  "clients": [
+    { "clientId": "orders", "enabled": true, "publicClient": true },
+    { "clientId": "hr.app", "enabled": true, "publicClient": false, "secret": "test", "serviceAccountsEnabled": true },
+    { "clientId": "batch", "enabled": true, "publicClient": false, "secret": "test", "serviceAccountsEnabled": true }
+  ],
+  "users": [
+    { "username": "service-account-batch", "enabled": true, "serviceAccountClientId": "batch", "clientRoles": { "orders": ["refund"] } }
+  ],
+  "groups": [
+    { "name": "Support", "realmRoles": ["staff"], "subGroups": [{ "name": "Lead", "clientRoles": { "orders": ["admin"] } }] }
+  ]
+}
